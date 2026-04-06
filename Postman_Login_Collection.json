@@ -1,0 +1,38 @@
+{
+	"info": {
+		"_postman_id": "{{$guid}}",
+		"name": "SQL Login System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "Collection para testar o sistema de login dinâmico com SQL Server"
+	},
+	"item": [
+		{
+			"name": "Login Dinâmico SQL Server",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"usuario\": \"seu_usuario\",\n    \"senha\": \"sua_senha\",\n    \"servidor\": \"localhost,1433\",\n    \"base\": \"master\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

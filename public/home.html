@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      background: #1f5f9e;
+      display: flex;
+      align-items: stretch;
+      height: 38px;
+      user-select: none;
+    }
+
+    nav .nav-links {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    nav .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    nav .nav-links a:hover,
+    nav .nav-links a.active {
+      background: #174f85;
+    }
+
+    nav .nav-user {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 14px;
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    nav .nav-user span {
+      font-weight: bold;
+    }
+
+    nav .nav-user a {
+      color: #cce4ff;
+      text-decoration: none;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    nav .nav-user a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      padding: 14px 18px 0 18px;
+    }
+
+    .page-header h1 {
+      font-size: 18px;
+      font-weight: normal;
+      color: #222;
+    }
+
+    .page-header .welcome {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .page-header hr {
+      margin-top: 10px;
+      border: none;
+      border-top: 1px solid #cccccc;
+    }
+
+    /* ── Main Content ── */
+    .main-content {
+      display: flex;
+      gap: 30px;
+      padding: 20px 18px;
+    }
+
+    /* ── Left Panel – Alertas ── */
+    .panel-alertas {
+      flex: 0 0 380px;
+    }
+
+    .panel-alertas .section-title {
+      color: #2980b9;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .panel-alertas table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .panel-alertas table thead tr th {
+      text-align: left;
+      padding: 4px 8px;
+      color: #444;
+      font-weight: normal;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .panel-alertas table tbody tr td {
+      padding: 4px 8px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+
+    .panel-alertas table tbody tr:nth-child(even) td {
+      background: #f2f3f4;
+    }
+
+    /* ── Right Panel – Atividades Recentes ── */
+    .panel-atividades {
+      flex: 1;
+    }
+
+    .panel-atividades .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-atividades .section-header .section-title {
+      color: #2980b9;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* Botões Todos / Eu */
+    .btn-group {
+      display: flex;
+      gap: 0;
+    }
+
+    .btn-group button {
+      border: 1px solid #1f5f9e;
+      background: #ffffff;
+      color: #1f5f9e;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-group button:first-child {
+      border-radius: 3px 0 0 3px;
+    }
+
+    .btn-group button:last-child {
+      border-radius: 0 3px 3px 0;
+      border-left: none;
+    }
+
+    .btn-group button.active {
+      background: #1f5f9e;
+      color: #ffffff;
+    }
+
+    .btn-group button:hover:not(.active) {
+      background: #d6e8f7;
+    }
+
+    /* Tabela de Atividades */
+    .panel-atividades table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .panel-atividades table thead tr th {
+      text-align: left;
+      padding: 5px 10px;
+      color: #444;
+      font-weight: normal;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .panel-atividades table tbody tr td {
+      padding: 5px 10px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+
+    .panel-atividades table tbody tr:nth-child(even) td {
+      background: #f2f3f4;
+    }
+
+    /* Ícone de registro */
+    .icon-registro {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 1px solid #2980b9;
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .icon-registro::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 3px; right: 3px;
+      height: 2px;
+      background: #2980b9;
+      box-shadow: 0 4px 0 #2980b9, 0 8px 0 #2980b9;
+    }
+
+    /* Paginação */
+    .pagination {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    .pagination a {
+      color: #2980b9;
+      text-decoration: none;
+      margin: 0 2px;
+    }
+
+    .pagination a:hover {
+      text-decoration: underline;
+    }
+
+    .pagination a.current {
+      font-weight: bold;
+      color: #1f5f9e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav>
+    <div class="nav-links">
+      <a href="#" class="active">HOME</a>
+      <a href="cadastro_item.html">ITEM</a>
+      <a href="#">CONTACT</a>
+      <a href="#">MARKETING</a>
+      <a href="#">ATENDIMENTO</a>
+      <a href="#">CONFIGURAÇÕES</a>
+      <a href="#">AJUDA</a>
+    </div>
+    <div class="nav-user">
+      <span id="nomeNavbar">Usuário</span>
+      <a onclick="logout()">SAIR</a>
+    </div>
+  </nav>
+
+  <!-- ── Page Header ── -->
+  <div class="page-header">
+    <h1>Softing Applications</h1>
+    <p class="welcome" id="msgBoasVindas">Bem vindo, sr(a).</p>
+    <hr />
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div class="main-content">
+
+    <!-- Painel Esquerdo: Alertas -->
+    <div class="panel-alertas">
+      <div class="section-title">Seus alertas:</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Alerta</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="2" style="color:#999; font-style:italic; padding: 8px;">Nenhum alerta no momento.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Painel Direito: Atividades Recentes -->
+    <div class="panel-atividades">
+      <div class="section-header">
+        <span class="section-title">Atividades Recentes:</span>
+        <div class="btn-group">
+          <button class="active" onclick="setFilter(this, 'todos')">Todos</button>
+          <button onclick="setFilter(this, 'eu')">Eu</button>
+        </div>
+      </div>
+
+      <table id="tbl-atividades">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Cliente</th>
+            <th>Usuário</th>
+            <th>Registro</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>31/03/26 19:01</td>
+            <td>AESCO</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:59</td>
+            <td>Gama Quimica</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:58</td>
+            <td>Polisil</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:58</td>
+            <td>DAKOL</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:57</td>
+            <td>SOFTING</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:48</td>
+            <td>GENEA</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:46</td>
+            <td>SOFTING</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:46</td>
+            <td>Gama Quimica</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:45</td>
+            <td>AESCO</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+          <tr>
+            <td>31/03/26 18:20</td>
+            <td>Gama Quimica</td>
+            <td>higino</td>
+            <td>s2-Análise</td>
+            <td><span class="icon-registro" title="Ver registro"></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        Página:
+        <a href="#" class="current">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Autenticação via localStorage (código base) ──
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (!user) {
+      window.location.href = "index.html";
+    } else {
+      const nome = user.nome || user.NOME || "Usuário";
+
+      // Exibe nome na navbar (ex: SOFTING.René)
+      document.getElementById('nomeNavbar').innerText = nome;
+
+      // Exibe mensagem de boas-vindas no cabeçalho
+      document.getElementById('msgBoasVindas').innerText = "Bem vindo, sr(a). " + nome;
+    }
+
+    // ── Logout (código base) ──
+    function logout() {
+      localStorage.removeItem('user');
+      window.location.href = "index.html";
+    }
+
+    // ── Filtro Todos / Eu ──
+    function setFilter(btn, filter) {
+      document.querySelectorAll('.btn-group button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Lógica de filtro pode ser expandida conforme necessidade
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sql-login-system",
+  "version": "1.0.0",
+  "description": "Este projeto implementa um sistema de login que permite ao usuário se conectar a um banco de dados SQL Server de forma dinâmica, fornecendo as credenciais (usuário, senha, servidor e banco de dados) através de uma interface web. O backend, desenvolvido em Node.js com Express, valida essas credenciais e tenta estabelecer uma conexão com o SQL Server usando a biblioteca `mssql`.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mssql": "^12.2.1"
+  }
+}

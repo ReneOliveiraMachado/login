@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema SQL Server</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Contact</h1>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <!-- Campo: Usuário -->
+                <div class="form-group">
+                    <label for="usuario">Usuário</label>
+                    <input 
+                        type="text" 
+                        id="usuario" 
+                        name="usuario" 
+                        placeholder="Ex: sa ou seu_usuario" 
+                        required
+                    >
+                    <span class="error-message" id="usuarioError"></span>
+                </div>
+
+                <!-- Campo: Senha -->
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        name="senha" 
+                        placeholder="Digite sua senha" 
+                        required
+                    >
+                    <span class="error-message" id="senhaError"></span>
+                </div>
+
+                <!-- Campo: Servidor -->
+                <div class="form-group">
+                    <label for="servidor">Servidor</label>
+                    <input 
+                        type="text" 
+                        id="servidor" 
+                        name="servidor" 
+                        value="187.11.116.50,19509" 
+                        required
+                    >
+                    <span class="error-message" id="servidorError"></span>
+
+                </div>
+
+                <!-- Campo: Base de Dados -->
+                <div class="form-group">
+                    <label for="base">Base de Dados</label>
+                    <input 
+                        type="text" 
+                        id="base" 
+                        name="base" 
+                        value="Gama_ERP" 
+                        required
+                    >
+                    <span class="error-message" id="baseError"></span>
+                </div>
+
+                <!-- Botão de Entrar -->
+                <button type="submit" id="submitBtn" class="btn-login">
+                    <span class="btn-text">Entrar</span>
+                    <span class="spinner" id="spinner"></span>
+                </button>
+            </form>
+
+            <!-- Mensagem de Resultado -->
+            <div id="resultMessage" class="result-message hidden"></div>
+
+            <!-- Informações Adicionais -->
+            <div class="login-footer">
+                <p>Dúvidas? Verifique se o servidor está acessível e as credenciais estão corretas.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
